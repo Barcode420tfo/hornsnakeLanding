@@ -16,6 +16,7 @@ const SHOT_0 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAoKCgoKC
 
 const FONT_IMPORT = `@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap');`;
 const CONTACT_EMAIL = "jimohtech999@gmail.com";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.wisuejndyurhf.hornsnake";
 
 const PRIVACY_SECTIONS = [
   {
@@ -120,12 +121,17 @@ function Flourish({ style, flip = false } ) {
 
 export default function HornSnakeLanding() {
   const [scrolled, setScrolled] = useState(false);
+  const [openPolicySection, setOpenPolicySection] = useState(PRIVACY_SECTIONS[0].title);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const togglePolicySection = (title) => {
+    setOpenPolicySection((current) => (current === title ? null : title));
+  };
 
   return (
     <div style={{ fontFamily: "'Work Sans', sans-serif" }} className="hs-root">
@@ -232,9 +238,38 @@ export default function HornSnakeLanding() {
           box-shadow: 0 18px 40px rgba(10,38,36,0.08);
         }
 
+        .hs-policy-toggle {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          text-align: left;
+        }
+
+        .hs-policy-chevron {
+          flex-shrink: 0;
+          transition: transform 0.2s ease;
+        }
+
+        .hs-policy-chevron[data-open="true"] {
+          transform: rotate(90deg);
+        }
+
+        .hs-policy-body {
+          padding-top: 1rem;
+          margin-top: 1rem;
+          border-top: 1px solid rgba(192,138,82,0.18);
+        }
+
         .hs-wrap-anywhere {
           overflow-wrap: anywhere;
           word-break: break-word;
+        }
+
+        .hs-footer-links-card {
+          background: rgba(10,38,36,0.06);
+          border: 1px solid rgba(192,138,82,0.28);
         }
 
         @media (max-width: 640px) {
@@ -300,16 +335,21 @@ export default function HornSnakeLanding() {
         <div className="hs-nav-inner max-w-6xl mx-auto flex items-center justify-between px-6 py-3">
           <div className="hs-nav-brand flex items-center gap-3">
             <img src={ICON} alt="HornSnake app icon" className="w-9 h-9 rounded-lg hs-glow" />
-            <span className="hs-display text-xl" style={{ color: "var(--copper-light)" }}>
-              HORNSNAKE
-            </span>
+            <div className="leading-none">
+              <div className="hs-display text-lg sm:text-xl" style={{ color: "var(--copper-light)" }}>
+                JIMOH TECH
+              </div>
+              <div className="hs-mono text-[10px] sm:text-xs mt-1" style={{ color: "rgba(243,233,214,0.72)" }}>
+                ENTERPRISES
+              </div>
+            </div>
           </div>
           <a
-            href="#contact"
+            href="#featured-work"
             className="hs-nav-cta hs-mono text-xs px-4 py-2 rounded-full border"
             style={{ borderColor: "var(--copper)", color: "var(--parchment)" }}
           >
-            GET IN TOUCH
+            VIEW OUR WORK
           </a>
         </div>
       </nav>
@@ -321,34 +361,40 @@ export default function HornSnakeLanding() {
         <div className="hs-hero-shell max-w-6xl mx-auto pt-16 pb-20 md:pt-20 md:pb-24 relative z-10 grid md:grid-cols-2 gap-12 items-center">
           <div className="hs-hero-copy">
             <div className="hs-mono text-xs tracking-widest mb-5" style={{ color: "var(--ice)" }}>
-              SCORE: ∞ &nbsp;&nbsp; LIVES: 3
+              JIMOH TECH ENTERPRISES &nbsp;&nbsp; MOBILE GAMES STUDIO
             </div>
             <h1
               className="hs-display leading-[1.08] mb-6"
               style={{ color: "var(--parchment)", fontSize: "clamp(2.5rem, 8vw, 4.5rem)" }}
             >
-              A HORNED SERPENT.
+              WE BUILD MOBILE
               <br />
-              <span style={{ color: "var(--crimson)" }}>A GRID TO CONQUER.</span>
+              <span style={{ color: "var(--crimson)" }}>GAMES PEOPLE REMEMBER.</span>
             </h1>
             <p className="max-w-md text-lg mb-9" style={{ color: "rgba(243,233,214,0.75)" }}>
-              HornSnake is the classic slither-and-grow game, reforged with a
-              little myth. Chase the mark, coil tighter, and don't run out
-              of lives.
+              Jimoh Tech Enterprises creates interactive, free, and fun mobile
+              game experiences. HornSnake is one of our featured releases now
+              available on Google Play for players who enjoy fast challenge,
+              bold presentation, and replayable action.
             </p>
             <div className="hs-hero-actions flex flex-wrap gap-4">
-              <button
-                className="hs-cta hs-display text-base px-7 py-3 rounded-md"
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="hs-cta hs-display text-base px-7 py-3 rounded-md inline-flex items-center justify-center gap-2"
                 style={{ background: "var(--crimson)", color: "var(--parchment)" }}
               >
-                PLAY NOW
-              </button>
-              <button
+                DOWNLOAD HORNSNAKE
+                <ChevronRight size={16} />
+              </a>
+              <a
+                href="#about-studio"
                 className="hs-cta flex items-center gap-2 text-sm px-7 py-3 rounded-md border"
                 style={{ borderColor: "var(--copper)", color: "var(--parchment)" }}
               >
-                <Smartphone size={16} /> Coming to iOS &amp; Android
-              </button>
+                <Smartphone size={16} /> Learn About The Studio
+              </a>
             </div>
           </div>
 
@@ -363,8 +409,61 @@ export default function HornSnakeLanding() {
         </div>
       </header>
 
-      {/* THE EMBLEM */}
-      <section className="px-6 py-20 text-center" style={{ background: "var(--teal-deep)" }}>
+      {/* ABOUT THE STUDIO */}
+      <section
+        id="about-studio"
+        className="px-6 py-20"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(10,38,36,1) 0%, rgba(18,63,58,1) 100%)",
+        }}
+      >
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-center">
+          <div className="text-center lg:text-left">
+            <img
+              src={ICON}
+              alt="Jimoh Tech Enterprises featured game icon"
+              className="hs-icon-pulse rounded-2xl mx-auto lg:mx-0 mb-6"
+              style={{ width: "140px", height: "140px" }}
+            />
+            <div className="hs-mono text-xs tracking-widest mb-3" style={{ color: "var(--ice)" }}>
+              ABOUT THE STUDIO
+            </div>
+            <h2 className="hs-display text-3xl md:text-4xl" style={{ color: "var(--parchment)" }}>
+              JIMOH TECH ENTERPRISES DESIGNS GAMES WITH HEART, SPEED, AND STYLE
+            </h2>
+          </div>
+
+          <div className="space-y-5 text-base leading-relaxed" style={{ color: "rgba(243,233,214,0.82)" }}>
+            <p>
+              Jimoh Tech Enterprises is a mobile app development company focused
+              on creating game experiences that are interactive, accessible,
+              and fun from the first tap. We care about games that feel easy
+              to enter, visually memorable, and strong enough to keep players
+              coming back.
+            </p>
+            <p>
+              Our work blends simple controls, engaging progression, and clear
+              presentation so users can quickly understand the experience and
+              enjoy it across different device sizes. We aim to build games
+              that feel polished, lightweight, and worth revisiting whether
+              someone is playing for a minute or a full session.
+            </p>
+            <p>
+              HornSnake sits under this body of work as one of our featured
+              releases: a myth-inspired arcade game centered on timing,
+              movement, score chasing, and repeat play.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FEATURED WORK */}
+      <section
+        id="featured-work"
+        className="px-6 py-20 text-center"
+        style={{ background: "var(--teal-deep)" }}
+      >
         <img
           src={ICON}
           alt="HornSnake emblem"
@@ -372,11 +471,28 @@ export default function HornSnakeLanding() {
           style={{ width: "140px", height: "140px" }}
         />
         <div className="hs-mono text-xs tracking-widest mb-3" style={{ color: "var(--ice)" }}>
-          THE EMBLEM
+          FEATURED WORK
         </div>
-        <h2 className="hs-display text-3xl md:text-4xl max-w-xl mx-auto" style={{ color: "var(--parchment)" }}>
-          EVERY LEGENDARY SNAKE STARTS AS ONE COIL
+        <h2 className="hs-display text-3xl md:text-4xl max-w-2xl mx-auto" style={{ color: "var(--parchment)" }}>
+          HORNSNAKE IS ONE OF OUR PUBLISHED MOBILE GAME EXPERIENCES
         </h2>
+        <p
+          className="max-w-2xl mx-auto mt-5 text-base leading-relaxed"
+          style={{ color: "rgba(243,233,214,0.76)" }}
+        >
+          Download HornSnake on Google Play to experience the fast-moving,
+          score-driven serpent challenge developed by Jimoh Tech Enterprises.
+        </p>
+        <a
+          href={PLAY_STORE_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="hs-cta hs-display text-sm px-6 py-3 rounded-md inline-flex items-center gap-2 mt-8"
+          style={{ background: "var(--crimson)", color: "var(--parchment)" }}
+        >
+          DOWNLOAD ON PLAY STORE
+          <ChevronRight size={16} />
+        </a>
       </section>
 
       {/* GAME LOOP */}
@@ -462,7 +578,7 @@ export default function HornSnakeLanding() {
         </div>
       </section>
 
-      {/* COMPANY */}
+      {/* APP RELEASE */}
       <section
         className="px-6 py-20"
         style={{ background: "var(--teal-black)", color: "var(--parchment)" }}
@@ -470,16 +586,27 @@ export default function HornSnakeLanding() {
       >
         <div className="max-w-3xl mx-auto text-center">
           <div className="hs-mono text-xs tracking-widest mb-3" style={{ color: "var(--ice)" }}>
-            MADE BY
+            LIVE ON GOOGLE PLAY
           </div>
           <h2 className="hs-display text-4xl md:text-5xl mb-6" style={{ color: "var(--copper-light)" }}>
-            JIMOH TECH ENTERPRISES
+            DOWNLOAD HORNSNAKE TODAY
           </h2>
           <p className="text-lg leading-relaxed" style={{ color: "rgba(243,233,214,0.8)" }}>
-            A mobile app development company that focuses on developing high
-            quality games App for users. We develop Games that are
-            interactive, free and fun to play.
+            HornSnake is a myth-themed arcade experience built around movement,
+            quick reactions, and score pursuit. If you want to explore one of
+            the games delivered by Jimoh Tech Enterprises, start with the live
+            Play Store release and see the kind of experience we create.
           </p>
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="hs-cta hs-display text-sm px-6 py-3 rounded-md inline-flex items-center gap-2 mt-8"
+            style={{ background: "var(--crimson)", color: "var(--parchment)" }}
+          >
+            OPEN PLAY STORE PAGE
+            <ChevronRight size={16} />
+          </a>
         </div>
       </section>
 
@@ -513,14 +640,34 @@ export default function HornSnakeLanding() {
           <div className="space-y-6">
             {PRIVACY_SECTIONS.map((section) => (
               <article key={section.title} className="hs-policy-card rounded-2xl p-6 md:p-8">
-                <h3 className="hs-display text-2xl mb-4" style={{ color: "var(--teal-black)" }}>
-                  {section.title}
-                </h3>
-                <div className="space-y-4 text-sm md:text-base leading-relaxed" style={{ color: "#4d3f35" }}>
-                  {section.paragraphs.map((paragraph, index) => (
-                    <p key={`${section.title}-${index}`}>{paragraph}</p>
-                  ))}
-                </div>
+                <button
+                  type="button"
+                  className="hs-policy-toggle"
+                  onClick={() => togglePolicySection(section.title)}
+                  aria-expanded={openPolicySection === section.title}
+                  aria-controls={`policy-${section.title}`}
+                >
+                  <h3 className="hs-display text-2xl" style={{ color: "var(--teal-black)" }}>
+                    {section.title}
+                  </h3>
+                  <ChevronRight
+                    size={20}
+                    className="hs-policy-chevron"
+                    data-open={openPolicySection === section.title}
+                    aria-hidden="true"
+                  />
+                </button>
+                {openPolicySection === section.title ? (
+                  <div
+                    id={`policy-${section.title}`}
+                    className="hs-policy-body space-y-4 text-sm md:text-base leading-relaxed"
+                    style={{ color: "#4d3f35" }}
+                  >
+                    {section.paragraphs.map((paragraph, index) => (
+                      <p key={`${section.title}-${index}`}>{paragraph}</p>
+                    ))}
+                  </div>
+                ) : null}
               </article>
             ))}
           </div>
@@ -561,22 +708,38 @@ export default function HornSnakeLanding() {
               by JimohTechEnterprises
             </span>
           </div>
-          <div className="hs-footer-actions flex flex-col sm:flex-row items-center gap-3">
-            <a
-              href="#privacy"
-              className="hs-mono text-xs px-4 py-3 rounded-md border"
-              style={{ borderColor: "var(--copper)", color: "#6b5a45" }}
-            >
-              VIEW PRIVACY POLICY
-            </a>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="flex items-center gap-2 hs-mono text-sm px-5 py-3 rounded-md hs-wrap-anywhere"
-              style={{ background: "var(--teal-black)", color: "var(--parchment)" }}
-            >
-              <Mail size={16} /> {CONTACT_EMAIL}
-              <ChevronRight size={14} />
-            </a>
+          <div className="hs-footer-links-card w-full md:w-auto rounded-2xl p-4 sm:p-5">
+            <div className="hs-mono text-[11px] tracking-widest mb-3 text-center md:text-left" style={{ color: "#7a6550" }}>
+              QUICK LINKS
+            </div>
+            <div className="hs-footer-actions flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+              <a
+                href="#privacy"
+                className="hs-display text-sm px-5 py-3 rounded-md inline-flex items-center gap-2"
+                style={{ background: "var(--crimson)", color: "var(--parchment)" }}
+              >
+                PRIVACY POLICY
+                <ChevronRight size={16} />
+              </a>
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="hs-display text-sm px-5 py-3 rounded-md inline-flex items-center gap-2"
+                style={{ background: "var(--copper)", color: "var(--teal-black)" }}
+              >
+                DOWNLOAD ON PLAY STORE
+                <ChevronRight size={16} />
+              </a>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="flex items-center gap-2 hs-mono text-sm px-5 py-3 rounded-md hs-wrap-anywhere"
+                style={{ background: "var(--teal-black)", color: "var(--parchment)" }}
+              >
+                <Mail size={16} /> {CONTACT_EMAIL}
+                <ChevronRight size={14} />
+              </a>
+            </div>
           </div>
         </div>
       </footer>
